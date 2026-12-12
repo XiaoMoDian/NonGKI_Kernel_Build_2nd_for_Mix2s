@@ -30,7 +30,7 @@ env:
   DEFCONFIG_FROM_BOOT: false
 
   KERNELSU_SOURCE : "https://github.com/LyraVoid/FinaSU.git"
-  KERNELSU_BRANCH : "main"
+  KERNELSU_BRANCH : "master"
 
   KERNELSU_AUTO_GET : "false"
   KERNELSU_AUTO_FORK : "" # xxksu, rsuntk , next, bakasu and sukisu
