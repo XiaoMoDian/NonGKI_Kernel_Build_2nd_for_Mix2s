@@ -48,7 +48,7 @@ env:
   FINASU_REF: "v2.0.2"
 
   # prebuilt clang（原流水线同款）
-  CLANG_REPO: "https://github.com/Arman-ATI/prebuilts_clang_host_linux-x86_clang-r487747c.git"
+  CLANG_SOURCE: "https://github.com/Arman-ATI/prebuilts_clang_host_linux-x86_clang-r487747c.git"
   CLANG_BRANCH: "main"
 
   # FinaSU 管理器签名（官方 APK 的默认值）
