@@ -39,7 +39,7 @@ env:
   CLANG_TRIPLE: aarch64-linux-gnu-
 
   # 内核源码
-  KERNEL_REPO: "https://github.com/XiaoMoDian/kernel_xiaomi_polaris.git"
+  KERNEL_SOURCE: "https://github.com/XiaoMoDian/kernel_xiaomi_polaris.git"
   KERNEL_BRANCH: "thirteen"
   DEFCONFIG: "polaris_defconfig"
 
