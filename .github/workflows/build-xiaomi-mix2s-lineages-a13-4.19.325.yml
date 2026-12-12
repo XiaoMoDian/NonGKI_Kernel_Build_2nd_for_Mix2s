@@ -13,7 +13,7 @@ env:
   EXTRA_CMDS: "LD=ld.lld KCFLAGS=-Wno-shift-overflow"
 
   KERNEL_SOURCE : "https://github.com/XiaoMoDian/android_kernel_polaris_4.19.git"
-  KERNEL_BRANCH : "lineage-24"
+  KERNEL_BRANCH : "lineage-24.0"
 
   CLANG_SOURCE : "https://github.com/LineageOS/android_prebuilts_clang_kernel_linux-x86_clang-r416183b.git"
   CLANG_BRANCH : "lineage-20.0"
