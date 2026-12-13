@@ -1,0 +1,22 @@
+diff --git a/fs/super.c b/fs/super.c
+index ad160db..6ada2d1 100644
+--- a/fs/super.c
++++ b/fs/super.c
+@@ -39,6 +39,17 @@
+ #include <linux/fs_context.h>
+ #include "internal.h"
+ 
++#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
++/* SUSFS declarations (the first fs/super.c hunk of the patch does not match
++ * this tree because of the extra fs_context.h include). */
++extern bool susfs_is_current_ksu_domain(void);
++extern struct static_key_true susfs_is_sdcard_android_data_not_decrypted;
++
++#ifndef DEFAULT_KSU_MNT_MINOR_DEV
++#define DEFAULT_KSU_MNT_MINOR_DEV (1 << 12)
++#endif
++#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
++
+ static int thaw_super_locked(struct super_block *sb);
+ 
+ static LIST_HEAD(super_blocks);
