@@ -50,7 +50,7 @@ env:
 
   CUSTOM_PATCH_ENABLE: "true"
 
-  CUSTOM_PATCH_URLS: "https://raw.githubusercontent.com/XiaoMoDian/NonGKI_Kernel_Build_2nd_for_Mix2s/mainline/Patches/0001-smb2-clamp-pd-icl-to-hw-max.patch,https://raw.githubusercontent.com/XiaoMoDian/NonGKI_for_Mix2s/mainline/Patches/fixups/susfs_4.19_super_decls.patch"
+  CUSTOM_PATCH_URLS: "https://raw.githubusercontent.com/XiaoMoDian/NonGKI_Kernel_Build_2nd_for_Mix2s/mainline/Patches/0001-smb2-clamp-pd-icl-to-hw-max.patch,https://raw.githubusercontent.com/XiaoMoDian/NonGKI_for_Mix2s/mainline/Patches/fixups/susfs_4.19_super_decls.patch,https://raw.githubusercontent.com/XiaoMoDian/NonGKI_for_Mix2s/mainline/Patches/fixups/susfs_4.19_namespace_decls.patch"
   #文件直链
   CUSTOM_PATCH_STRIP: "1"    # patch -p 级别，内核补丁一般为 1
 

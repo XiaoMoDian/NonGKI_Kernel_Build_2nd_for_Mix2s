@@ -1,0 +1,32 @@
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 4a69b91..e55315b 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -30,6 +30,27 @@
+ 
+ #include "pnode.h"
+ #include "internal.h"
++#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
++/* SUSFS declarations that the first fs/namespace.c hunk would add; it fails on
++ * this tree because of the extra fs_context.h include. */
++#include <linux/susfs_def.h>
++extern bool susfs_is_current_ksu_domain(void);
++extern struct static_key_true susfs_is_sdcard_android_data_not_decrypted;
++
++#ifndef CL_COPY_MNT_NS
++#define CL_COPY_MNT_NS BIT(25) /* used by copy_mnt_ns() */
++#endif
++#ifndef DEFAULT_KSU_MNT_ID
++#define DEFAULT_KSU_MNT_ID 2000000000
++#endif
++#ifndef DEFAULT_KSU_MNT_GROUP_ID
++#define DEFAULT_KSU_MNT_GROUP_ID 200000
++#endif
++#ifndef VFSMOUNT_MNT_FLAGS_KSU_UNSHARED_MNT
++#define VFSMOUNT_MNT_FLAGS_KSU_UNSHARED_MNT 0x80000000
++#endif
++#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
++
+ 
+ /* Maximum number of mounts in a mount namespace */
+ unsigned int sysctl_mount_max __read_mostly = 100000;
