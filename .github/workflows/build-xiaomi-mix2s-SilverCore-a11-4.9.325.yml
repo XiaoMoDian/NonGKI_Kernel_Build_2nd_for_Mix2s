@@ -50,7 +50,7 @@ env:
 
   CUSTOM_PATCH_ENABLE: "true"
 
-  CUSTOM_PATCH_URLS: "https://raw.githubusercontent.com/XiaoMoDian/NonGKI_Kernel_Build_2nd/mainline/Patches/0001-smb2-clamp-pd-icl-to-hw-max.patch"
+  CUSTOM_PATCH_URLS: "https://raw.githubusercontent.com/XiaoMoDian/NonGKI_for_Mix2s/mainline/Patches/0001-smb2-clamp-pd-icl-to-hw-max.patch"
   #文件直链
   CUSTOM_PATCH_STRIP: "1"    # patch -p 级别，内核补丁一般为 1
 
