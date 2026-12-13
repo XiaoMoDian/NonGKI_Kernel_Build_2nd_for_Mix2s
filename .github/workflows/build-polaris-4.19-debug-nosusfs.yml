@@ -1,4 +1,4 @@
-name: Build polaris 4.19 (debug: KSU only, no SUSFS)
+name: Build polaris 4.19 debug KSU-only no-SUSFS
 
 on:
   workflow_call:
@@ -98,7 +98,7 @@ env:
 
 jobs:
   build-kernel:
-    name: polaris 4.19 debug (KSU only)
+    name: polaris 4.19 debug KSU-only
     runs-on: ubuntu-22.04 # u can changed to ubuntu 22.04, and need container set ubuntu-24.04
     # container: archlinux/archlinux:latest # if u need use arch linux -> archlinux/archlinux:latest or ubuntu 20.04 -> ubuntu:focal
     env:
