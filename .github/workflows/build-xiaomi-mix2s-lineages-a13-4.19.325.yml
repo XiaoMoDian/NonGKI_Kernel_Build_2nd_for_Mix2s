@@ -75,6 +75,7 @@ env:
   FGETPRIORITY_ENABLE: "false" #if u need hide getpriority.
   VPNHIDE_ENABLE: "false" #if u need hide vpn status.
 
+  KSU_INLINE_HOOK: "true" # FinaSU + SUSFS: use the inline hook backend
   HOOK_METHOD: "syscall" # Manual hook method ->  syscall.
 
   KPM_ENABLE: "false" # Anyone devices.

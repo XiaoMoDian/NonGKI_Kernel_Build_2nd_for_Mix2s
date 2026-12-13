@@ -44,6 +44,14 @@ runs:
           echo "CONFIG_KSU_SUSFS_SUS_MAP=y" >> ./arch/${{ env.KERNEL_ARCH }}/configs/${{ env.DEFCONFIG_NAME }}
           echo "CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER" >> ./arch/${{ env.KERNEL_ARCH }}/configs/${{ env.DEFCONFIG_NAME }}
 
+          # FinaSU and other SUSFS-inline drivers: the kernel is patched with the
+          # inline hook script, so the driver must select the matching backend.
+          if [[ "${{ env.KSU_INLINE_HOOK }}" == "true" ]]; then
+            echo "CONFIG_KSU_HOOK_SUSFS_INLINE=y" >> ./arch/${{ env.KERNEL_ARCH }}/configs/${{ env.DEFCONFIG_NAME }}
+            echo "# CONFIG_KSU_HOOK_TRACEPOINT is not set" >> ./arch/${{ env.KERNEL_ARCH }}/configs/${{ env.DEFCONFIG_NAME }}
+            echo "[+] KSU inline hook backend enabled in defconfig."
+          fi
+
           if grep -q "THREAD_INFO_IN_TASK" "drivers/kernelsu/Kconfig"; then
             echo "CONFIG_THREAD_INFO_IN_TASK=y" >> ./arch/${{ env.KERNEL_ARCH }}/configs/${{ env.DEFCONFIG_NAME }}
 
