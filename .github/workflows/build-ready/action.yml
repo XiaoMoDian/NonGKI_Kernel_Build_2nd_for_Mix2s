@@ -177,6 +177,9 @@ runs:
             "https://github.com/${AUTHOR}/${REPO}.git" \
             "$KSU_BRANCH" \
             "$FOLDER"
+        elif [[ -z "${KERNELSU_SOURCE:-}" ]]; then
+          echo "[+] KERNELSU_SOURCE is empty: building a pure kernel without KernelSU."
+          echo "KERNELSU_NAME=none" >> "$GITHUB_ENV"
         else
           FOLDER="KernelSU"
           [[ "${KERNELSU_SOURCE:-}" == *Next* ]] && FOLDER="KernelSU-Next"
