@@ -75,6 +75,7 @@ env:
   FGETPRIORITY_ENABLE: "false" #if u need hide getpriority.
   VPNHIDE_ENABLE: "false" #if u need hide vpn status.
 
+  KSU_INLINE_HOOK: "false"
   HOOK_METHOD: "tracepoint" # FinaSU uses its own tracepoint backend # Manual hook method ->  syscall.
 
   KPM_ENABLE: "false" # Anyone devices.

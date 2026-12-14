@@ -8,24 +8,28 @@ runs:
         run: |
           cd $GITHUB_WORKSPACE/device_kernel
 
-          # Detect SUSFS is used to enable the SUSFS inline hook
-          if [[ ${{ env.SUSFS_ENABLE }} == "true" ]]; then
-            # Core
+          # Hook strategy, highest priority first:
+          #   KSU_INLINE_HOOK=true    -> SUSFS inline hook patch (driver must select that backend)
+          #   HOOK_METHOD=tracepoint  -> no kernel hook patches (driver uses its own backend)
+          #   HOOK_METHOD=syscall     -> legacy manual syscall hooks
+          #   SUSFS_ENABLE=true       -> legacy default: SUSFS inline hook patch
+          if [[ "${{ env.KSU_INLINE_HOOK }}" == "true" ]]; then
             cp /tmp/Patches/susfs_inline_hook_patches.sh ./
             bash susfs_inline_hook_patches.sh ./
-
             echo "[+] executed SUSFS inline hook successfully."
 
-          # Check syscall hook
-          elif [[ ${{ env.HOOK_METHOD }} == "tracepoint" || ${{ env.HOOK_METHOD }} == "none" ]]; then
+          elif [[ "${{ env.HOOK_METHOD }}" == "tracepoint" || "${{ env.HOOK_METHOD }}" == "none" ]]; then
             echo "[+] tracepoint backend selected, no kernel hook patches needed."
 
-          elif [[ ${{ env.HOOK_METHOD }} == "syscall" ]]; then
-            # Core
+          elif [[ "${{ env.HOOK_METHOD }}" == "syscall" ]]; then
             cp /tmp/Patches/syscall_hook_patches.sh ./
             bash syscall_hook_patches.sh ./
-
             echo "[+] executed syscall hook successfully."
+
+          elif [[ "${{ env.SUSFS_ENABLE }}" == "true" ]]; then
+            cp /tmp/Patches/susfs_inline_hook_patches.sh ./
+            bash susfs_inline_hook_patches.sh ./
+            echo "[+] executed SUSFS inline hook successfully (legacy default)."
 
           else
             echo "[-] please input a vaild option!"
