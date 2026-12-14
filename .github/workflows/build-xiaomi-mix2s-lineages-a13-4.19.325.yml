@@ -10,7 +10,7 @@ env:
   DEVICE_CODENAME : "polaris"
 
   CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
-  EXTRA_CMDS: "LLVM=1 LD=ld.lld KCFLAGS=-Wno-unused-label"
+  EXTRA_CMDS: "LLVM=1 LD=ld.lld"
 
   KERNEL_SOURCE : "https://github.com/XiaoMoDian/android_kernel_polaris_4.19.git"
   KERNEL_BRANCH : "lineage-24.0"
