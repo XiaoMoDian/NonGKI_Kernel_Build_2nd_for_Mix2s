@@ -75,8 +75,8 @@ env:
   FGETPRIORITY_ENABLE: "false" #if u need hide getpriority.
   VPNHIDE_ENABLE: "false" #if u need hide vpn status.
 
-  KSU_INLINE_HOOK: "false" # FinaSU: tracepoint backend, no kernel hook patches
-  HOOK_METHOD: "tracepoint" # FinaSU uses its own tracepoint backend
+  KSU_INLINE_HOOK: "true" # FinaSU + SUSFS: use the inline hook backend
+  HOOK_METHOD: "syscall" # Manual hook method ->  syscall.
 
   KPM_ENABLE: "false" # Anyone devices.
   KPM_INLINE: "false" # Only use it for SukiSU-Ultra.
